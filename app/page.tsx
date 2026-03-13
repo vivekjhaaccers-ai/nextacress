@@ -1,65 +1,143 @@
+
+// // Gurugram
+// // Delhi
+// // Noida
+// // Goa
+// // Ayodhya
+// // Mumbai
+// // Panipat
+// // Panchkula
+// // Kasauli
+// // Sonipat
+// // Karnal
+// // Pune
+
+
+
+
+
+
+
+"use client";
+
 import Image from "next/image";
+import Link from "next/link";
+import { useState } from "react";
+import NavbarSearchBar from "@/components/NavbarSearchBar";
+import DynamicHeroBanner from "@/components/DynamicHeroBanner";
+import SearchBar from "@/components/SearchBar";
+// import SmallBannerSection from "@components/Smallbanner"
+import SmallBannerSection from "@/components/Smallbanner";
+import ModernRecommendedSection from "../components/ModernRecommendedSection";
 
 export default function Home() {
+  const [open, setOpen] = useState(false);
+
+  const cities = [
+    { name: "Gurgaon", path: "/city/gurgaon" },
+    { name: "Delhi", path: "/city/delhi" },
+    { name: "Noida", path: "/city/noida" },
+    { name: "Mumbai", path: "/city/mumbai" },
+    {name: "Goa", path:"city/goa"},
+    {name:"Ayodhya", path:"city/ayodhya"},
+    {name:"panipat",path:"/city/panipat"},
+    {name:"panchkula",path:"city/panchkula"},
+    {name:"ksauli",path:"city/kasauli"}
+  ];
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
+    <>
+      {/* Navbar */}
+      <div className="flex items-center justify-between px-6 py-4 bg-red-500 relative">
+        {/* Left Logo */}
         <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
+          src="/logowhite.webp"
+          alt="Logo"
+          width={160}
+          height={60}
           priority
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+
+        {/* Center: City Dropdown and Search Bar */}
+        <div className="flex items-center space-x-4">
+          <div className="relative">
+            <button
+              onClick={() => setOpen(!open)}
+              className="bg-red-500 text-white px-5 py-2 rounded font-semibold"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              City ▾
+            </button>
+
+            {open && (
+              <div className="absolute mt-2 w-40 bg-white shadow-lg rounded z-10">
+                {cities.map((city) => {
+                  const slug = city.name.toLowerCase().replace(/\s+/g, "-");
+
+                  return (
+                    <Link
+                      key={city.name}
+                      href={`https://www.100acress.com/projects-in-${slug}/`}
+                      className="block px-4 py-2 hover:bg-gray-100"
+                    >
+                      🏙 {city.name}
+                    </Link>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+          <NavbarSearchBar />
+        </div>
+
+        {/* Right Login Button */}
+        <div className="flex flex-row justify-evenly">
+          <button className="bg-red-500 text-white px-4 py-2 font-semibold flex items-center gap-2 rounded-full hover:bg-red-600 transition">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+              focusable="false"
             >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+              <path
+                d="M12 12c2.485 0 4.5-2.015 4.5-4.5S14.485 3 12 3 7.5 5.015 7.5 7.5 9.515 12 12 12Z"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+              />
+              <path
+                d="M4 20.25c1.9-3.3 5.2-4.75 8-4.75s6.1 1.45 8 4.75"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+              />
+            </svg>
+            Login
+          </button>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </div>
+
+      {/* Dynamic hero banner below navbar */}
+      <DynamicHeroBanner />
+      {/* Search bar below slider */}
+      {/* <div className="flex justify-center mt-2 px-4">
+         <div className="absolute bottom-10 left-1/2 -translate-x-1/2 w-full flex justify-center">
+        <SearchBar />
+      </div>
+      </div> */}
+       <div className="flex justify-center -mt-12 relative z-10">
+        <SearchBar />
+      </div>
+      {/*Small banner section below search bar */}
+      <div className=" mt-20 pl-60 pr-60 relative z-10
+      ">
+          <SmallBannerSection/>
+
+      </div>
+      <ModernRecommendedSection />
+      
+
+    </>
   );
 }
