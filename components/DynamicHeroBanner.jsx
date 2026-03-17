@@ -103,7 +103,7 @@ const DynamicHeroBanner = () => {
   if (error || heroBanners.length === 0) {
     return (
       <HeroWrapper>
-        <Link href="/developers/signature-global">
+        {/* <Link href="/developers/signature-global">
           <div
             className="hero-default"
             style={{
@@ -114,7 +114,7 @@ const DynamicHeroBanner = () => {
               })`,
             }}
           />
-        </Link>
+        </Link> */}
       </HeroWrapper>
     );
   }
