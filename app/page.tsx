@@ -19,7 +19,10 @@
 
 
 "use client";
-
+import { Suspense } from "react"
+import PropertyTabs from "@/components/PropertyTabs"
+import PropertyList from "@/components/PropertyList"
+import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
@@ -28,10 +31,12 @@ import DynamicHeroBanner from "@/components/DynamicHeroBanner";
 import SearchBar from "@/components/SearchBar";
 // import SmallBannerSection from "@components/Smallbanner"
 import SmallBannerSection from "@/components/Smallbanner";
-import ModernRecommendedSection from "../components/ModernRecommendedSection";
+// import ModernRecommendedSection from "../components/ModernRecommendedSection";
+// import RecommendedSection from "@/components/RecommendedSection";
 
 export default function Home() {
   const [open, setOpen] = useState(false);
+  const [type,setType] = React.useState("buy")
 
   const cities = [
     { name: "Gurgaon", path: "/city/gurgaon" },
@@ -47,6 +52,7 @@ export default function Home() {
 
   return (
     <>
+    {console.log("ModernRecommendedSection mounted")}
       {/* Navbar */}
       <div className="flex items-center justify-between px-6 py-4 bg-red-500 relative">
         {/* Left Logo */}
@@ -135,7 +141,8 @@ export default function Home() {
           <SmallBannerSection/>
 
       </div>
-      <ModernRecommendedSection />
+      {/* <ModernRecommendedSection /> */}
+       {/* <RecommendedSection /> */}
       
 
     </>
